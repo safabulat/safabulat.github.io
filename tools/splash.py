@@ -26,6 +26,8 @@ SRC = {
     "cl_icon":    f"{DEV}/Mobile/crossleaf/site/img/appicon.png",
     "ks_month":   f"{DEV}/Mobile/kirisalim/store/shots/raw/iphone-en-ay.png",
     "ks_chat":    f"{DEV}/Mobile/kirisalim/store/shots/raw/iphone-en-1.png",
+    "ks_month_tr": f"{DEV}/Mobile/kirisalim/store/shots/raw/iphone-tr-ay.png",
+    "ks_chat_tr":  f"{DEV}/Mobile/kirisalim/store/shots/raw/iphone-tr-1.png",
     "ks_icon":    f"{DEV}/Mobile/kirisalim/site/img/icon.png",
     "deskestra":  f"{ROOT}/img/deskestra.png",
     "kickkick":   f"{ROOT}/img/kickkick.png",
@@ -160,12 +162,13 @@ render("splash-crossleaf", W, H, f"""<body class="cl">{cl_ground()}
   <div class="screen"><img src="{uri('cl_ipad')}"></div></div></div>
 {badge('cl_icon', 'Crossleaf', 'left:22px;top:22px')}</body>""")
 
+# /tr/ page: Turkish screens, Turkish name.
 render("splash-kirisalim", W, H, f"""<body class="ks">{ks_ground()}
 <div class="stage" style="gap:0">
   <div class="body phone-p" style="width:178px;transform:translate(34px,26px) rotate(-6deg);opacity:.92">
-    <div class="screen"><img src="{uri('ks_chat')}"></div></div>
+    <div class="screen"><img src="{uri('ks_chat_tr')}"></div></div>
   <div class="body phone-p" style="width:196px;z-index:2;transform:translate(-10px,-6px) rotate(3deg)">
-    <div class="screen"><img src="{uri('ks_month')}"></div></div>
+    <div class="screen"><img src="{uri('ks_month_tr')}"></div></div>
 </div>
 {badge('ks_icon', 'Kırışalım', 'left:22px;top:22px')}</body>""")
 
