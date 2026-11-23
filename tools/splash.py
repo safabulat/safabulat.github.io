@@ -169,6 +169,16 @@ render("splash-kirisalim", W, H, f"""<body class="ks">{ks_ground()}
 </div>
 {badge('ks_icon', 'Kırışalım', 'left:22px;top:22px')}</body>""")
 
+# EN page shows the world name (HouseSplit, 2026-11-23); /tr/ keeps splash-kirisalim.
+render("splash-housesplit", W, H, f"""<body class="ks">{ks_ground()}
+<div class="stage" style="gap:0">
+  <div class="body phone-p" style="width:178px;transform:translate(34px,26px) rotate(-6deg);opacity:.92">
+    <div class="screen"><img src="{uri('ks_chat')}"></div></div>
+  <div class="body phone-p" style="width:196px;z-index:2;transform:translate(-10px,-6px) rotate(3deg)">
+    <div class="screen"><img src="{uri('ks_month')}"></div></div>
+</div>
+{badge('ks_icon', 'HouseSplit', 'left:22px;top:22px')}</body>""")
+
 
 # ── the family shot: three products' grounds as one strip, devices across the seams ─────────────
 # The bulatapps logo's gradient — the studio's own colours, as opposed to any one app's.
