@@ -239,7 +239,7 @@ def _family(w, h, grounds):
   <div class="screen"><img src="{uri('cl_ipad')}"></div></div>
 <div class="body phone-l" style="position:absolute;width:{340*k:.0f}px;left:{w*0.04:.0f}px;top:{h*0.56:.0f}px;transform:rotate(-5deg);z-index:3;{phone(340*k, 340*k*1206/2622)}">
   <div class="screen"><img src="{uri('mb_surface')}"></div></div>
-<div class="body phone-p" style="position:absolute;width:{172*k:.0f}px;right:{w*0.125:.0f}px;top:{h*0.23:.0f}px;transform:rotate(5deg);z-index:3;{phone(172*k)}">
+<div class="body phone-p" style="position:absolute;width:{172*k:.0f}px;right:{w*0.125:.0f}px;top:{h*0.23:.0f}px;transform:rotate(8deg);z-index:3;{phone(172*k)}">
   <div class="screen"><img src="{uri('ks_month')}"></div></div>"""
     icons = "".join(f'<img src="{uri(i)}">' for i in ("deskestra", "kickkick", "hoophoop"))
     toys = (f'<div class="badge" style="left:{w*0.03:.0f}px;top:{h*0.05:.0f}px;gap:8px;padding:8px 14px 8px 8px">'
