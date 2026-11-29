@@ -22,7 +22,7 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 SRC = {
     "mb_surface": f"{DEV}/Mobile/midiboard/tools/shots/source/1.png",   # Safa's stage layout — keep (2026-11-29)
     "mb_icon":    f"{DEV}/Mobile/midiboard/site/img/appicon.svg",
-    "cl_ipad":    f"{ROOT}/img/crossleaf.jpg",
+    "cl_ipad":    f"{ROOT}/img/crossleaf.png",   # full-res simulator frame (2026-11-29); the old 1600px JPEG was soft
     "cl_iphone":  f"{DEV}/Mobile/crossleaf/site/img/iphone.png",
     "cl_icon":    f"{DEV}/Mobile/crossleaf/site/img/appicon.png",
     "ks_month":   f"{DEV}/Mobile/kirisalim/store/shots/raw/iphone-en-ay.png",
@@ -253,4 +253,4 @@ if "--variants" in sys.argv:
         render(f"_hero-{g}", 1080, 540, family(1080, 540, g))
     raise SystemExit
 render("hero", 1080, 540, family(1080, 540))
-render("og", 1200, 630, family(1200, 630), scale=1, fmt="png")
+render("og", 1200, 630, family(1200, 630), scale=2, fmt="png")   # 2400×1260: sharp on retina previews
