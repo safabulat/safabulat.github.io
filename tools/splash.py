@@ -23,7 +23,7 @@ SRC = {
     "mb_surface": f"{DEV}/Mobile/midiboard/tools/shots/source/1.png",   # Safa's stage layout — keep (2026-11-29)
     "mb_icon":    f"{DEV}/Mobile/midiboard/site/img/appicon.svg",
     "cl_ipad":    f"{ROOT}/img/crossleaf.png",   # full-res simulator frame (2026-11-29); the old 1600px JPEG was soft
-    "cl_iphone":  f"{DEV}/Mobile/crossleaf/site/img/iphone.png",
+    "cl_iphone":  f"{ROOT}/img/crossleaf-iphone.png",   # full-res simulator frame (2026-11-29)
     "cl_icon":    f"{DEV}/Mobile/crossleaf/site/img/appicon.png",
     "ks_month":   f"{DEV}/Mobile/kirisalim/store/shots/raw/iphone-en-ay.png",
     "ks_chat":    f"{DEV}/Mobile/kirisalim/store/shots/raw/iphone-en-1.png",
@@ -163,14 +163,14 @@ W, H = 600, 480
 render("splash-midiboard", W, H, f"""<body class="mb">{mb_ground()}
 <div class="stage"><div class="body phone-l" style="width:540px;transform:rotate(-4deg)">
   <div class="screen"><img src="{uri('mb_surface')}"></div></div></div>
-{badge('mb_icon', 'Midiboard', 'left:22px;top:22px')}</body>""")
+{badge('mb_icon', 'Midiboard', 'left:22px;top:22px')}</body>""", scale=3)
 
 render("splash-crossleaf", W, H, f"""<body class="cl">{cl_ground()}
 <div class="body ipad" style="position:absolute;width:420px;left:40px;top:96px">
   <div class="screen"><img src="{uri('cl_ipad')}"></div></div>
 <div class="body phone-p" style="position:absolute;width:150px;right:34px;top:150px;transform:rotate(4deg);z-index:2;{phone(150)}">
   <div class="screen"><img src="{uri('cl_iphone')}"></div></div>
-{badge('cl_icon', 'Crossleaf', 'left:22px;top:22px')}</body>""")
+{badge('cl_icon', 'Crossleaf', 'left:22px;top:22px')}</body>""", scale=3)
 
 # /tr/ page: Turkish screens, Turkish name.
 render("splash-kirisalim", W, H, f"""<body class="ks">{ks_ground()}
@@ -180,7 +180,7 @@ render("splash-kirisalim", W, H, f"""<body class="ks">{ks_ground()}
   <div class="body phone-p" style="width:196px;z-index:2;transform:translate(-10px,-6px) rotate(3deg)">
     <div class="screen"><img src="{uri('ks_month_tr')}"></div></div>
 </div>
-{badge('ks_icon', 'Kırışalım', 'left:22px;top:22px')}</body>""")
+{badge('ks_icon', 'Kırışalım', 'left:22px;top:22px')}</body>""", scale=3)
 
 # EN page shows the world name (HouseSplit, 2026-11-23); /tr/ keeps splash-kirisalim.
 render("splash-housesplit", W, H, f"""<body class="ks">{ks_ground()}
@@ -190,7 +190,7 @@ render("splash-housesplit", W, H, f"""<body class="ks">{ks_ground()}
   <div class="body phone-p" style="width:196px;z-index:2;transform:translate(-10px,-6px) rotate(3deg)">
     <div class="screen"><img src="{uri('ks_month')}"></div></div>
 </div>
-{badge('ks_icon', 'HouseSplit', 'left:22px;top:22px')}</body>""")
+{badge('ks_icon', 'HouseSplit', 'left:22px;top:22px')}</body>""", scale=3)
 
 
 # ── the family shot: three products' grounds as one strip, devices across the seams ─────────────
