@@ -4,14 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="darkreader-lock">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Safa Bulat — apps born out of a need: Midiboard, Crossleaf, HouseSplit</title>
 <meta name="description" content="Midiboard, a MIDI controller for iPhone and iPad you lay out yourself; Crossleaf, one offline search across all your PDFs; a bill splitter for roommates.">
 <link rel="canonical" href="https://bulatapps.com/">
-<link rel="alternate" hreflang="en" href="https://bulatapps.com/">
-<link rel="alternate" hreflang="tr" href="https://bulatapps.com/tr/">
-<link rel="alternate" hreflang="x-default" href="https://bulatapps.com/">
-<script>try{if(!localStorage.getItem('lang')&&/^tr\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'')&&document.referrer.indexOf('bulatapps.com')<0)location.replace('/tr/'+location.hash)}catch(e){}</script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bulatapps.com/">
 <meta property="og:title" content="Safa Bulat — apps born out of a need">
@@ -23,31 +18,16 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="img/touch-icon.png">
 <link rel="stylesheet" href="style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://bulatapps.com/#org", "name": "bulatapps", "url": "https://bulatapps.com/", "logo": "https://bulatapps.com/favicon.svg", "email": "support@bulatapps.com", "founder": {"@id": "https://bulatapps.com/#safa"}}, {"@type": "Person", "@id": "https://bulatapps.com/#safa", "name": "Safa Bulat", "url": "https://bulatapps.com/", "sameAs": ["https://github.com/safabulat"]}, {"@type": "ItemList", "name": "Apps", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Midiboard", "url": "https://midiboard.bulatapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Crossleaf", "url": "https://crossleaf.bulatapps.com/"}, {"@type": "ListItem", "position": 3, "name": "HouseSplit", "url": "https://kirisalim.bulatapps.com/"}, {"@type": "ListItem", "position": 4, "name": "Deskestra", "url": "https://deskestra.bulatapps.com/"}, {"@type": "ListItem", "position": 5, "name": "Kick Kick", "url": "https://kickkick.bulatapps.com/"}, {"@type": "ListItem", "position": 6, "name": "Hoop Hoop", "url": "https://hoophoop.bulatapps.com/"}]}]}</script>
+<link rel="alternate" hreflang="en" href="https://bulatapps.com/">
+<link rel="alternate" hreflang="tr" href="https://bulatapps.com/tr/">
+<link rel="alternate" hreflang="x-default" href="https://bulatapps.com/">
+<script>!function(){var d=document.documentElement,g=function(k){var m=document.cookie.match('(?:^|; )'+k+'=([^;]*)');if(m)return m[1];try{return localStorage.getItem(k)}catch(e){}};var t=g('theme');if(t)d.dataset.theme=t;var l=g('lang'),p=l||(/^tr\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'')?'tr':'en');if(p!==d.lang&&(l||document.referrer.split('/')[2]!==location.host)){var a=document.querySelector('link[rel=alternate][hreflang='+p+']');if(a&&a.href.split('#')[0]!==location.href.split('#')[0])location.replace(a.href+location.hash)}}()</script>
+<link rel="stylesheet" href="/bh.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://bulatapps.com/#org", "name": "bulatapps", "url": "https://bulatapps.com/", "logo": "https://bulatapps.com/favicon.svg", "email": "support@bulatapps.com", "founder": {"@id": "https://bulatapps.com/#safa"}}, {"@type": "Person", "@id": "https://bulatapps.com/#safa", "name": "Safa Bulat", "url": "https://bulatapps.com/", "sameAs": ["https://github.com/safabulat"]}, {"@type": "ItemList", "name": "Apps", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Midiboard", "url": "https://midiboard.bulatapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Crossleaf", "url": "https://crossleaf.bulatapps.com/"}, {"@type": "ListItem", "position": 3, "name": "HouseSplit", "url": "https://kirisalim.bulatapps.com/en/"}, {"@type": "ListItem", "position": 4, "name": "Deskestra", "url": "https://deskestra.bulatapps.com/"}, {"@type": "ListItem", "position": 5, "name": "Kick Kick", "url": "https://kickkick.bulatapps.com/"}, {"@type": "ListItem", "position": 6, "name": "Hoop Hoop", "url": "https://hoophoop.bulatapps.com/"}]}]}</script>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <a class="wordmark" href="./">Safa&nbsp;Bulat</a>
-    <nav>
-      <a href="#midiboard">Midiboard</a>
-      <a href="#crossleaf">Crossleaf</a>
-      <a href="#kirisalim">HouseSplit</a>
-      <a href="#desk">Desk toys</a>
-      <a href="#open-source">Open source</a>
-      <a href="#how">How I build</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="tools">
-      <a class="lang" href="/tr/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a>
-      <button class="theme-btn" type="button" aria-label="Switch light / dark" title="Switch light / dark">
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      </button>
-    </div>
-  </div>
-</header>
+<header class="bh"><div class="wrap"><a class="wordmark" href="/"><img src="/favicon.svg" alt="">Safa&nbsp;Bulat</a><nav><a href="/#midiboard">Midiboard</a><a href="/#crossleaf">Crossleaf</a><a href="/#kirisalim">HouseSplit</a><a href="/#desk">Desk toys</a><a href="/#open-source">Open source</a><a href="/#how">How I build</a><a href="/#contact">Contact</a></nav><div class="tools"><div class="ctl langsw" role="group" aria-label="Language"><a href="/tr/" hreflang="tr" lang="tr" data-lang="tr">TR</a><a href="/" hreflang="en" lang="en" data-lang="en" aria-current="true">EN</a></div><button class="ctl theme-btn" type="button" aria-label="Switch light / dark" title="Switch light / dark"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div></div></header>
 
 <main>
 
@@ -123,7 +103,7 @@
       of mine with accounts and a server, because a house's ledger has to look the same on everyone's
       phone. The name is Turkish for "let's split it".
     </p>
-    <p><a href="https://kirisalim.bulatapps.com/">kirisalim.bulatapps.com&nbsp;→</a></p>
+    <p><a href="https://kirisalim.bulatapps.com/en/">kirisalim.bulatapps.com&nbsp;→</a></p>
     </div>
   </div>
 </section>
@@ -251,15 +231,12 @@
       <a href="https://deskestra.bulatapps.com/">Deskestra</a>
       <a href="https://kickkick.bulatapps.com/">Kick Kick</a>
       <a href="https://hoophoop.bulatapps.com/">Hoop Hoop</a>
-      <a href="https://kirisalim.bulatapps.com/">HouseSplit</a>
+      <a href="https://kirisalim.bulatapps.com/en/">HouseSplit</a>
       <a href="https://github.com/safabulat">GitHub</a>
     </nav>
   </div>
 </footer>
 
-<script>
-document.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('lang',a.dataset.lang)}catch(e){}})});
-document.querySelector('.theme-btn').addEventListener('click',function(){var r=document.documentElement,cur=r.dataset.theme||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'),n=cur==='light'?'dark':'light';r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}});
-</script>
+<script src="/bh.js" defer></script>
 </body>
 </html>
