@@ -20,10 +20,10 @@ OUT = os.path.join(ROOT, "img")
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 SRC = {
-    "mb_surface": f"{ROOT}/img/midiboard.jpg",   # simulator, -shot starter layout (2026-11-29)
+    "mb_surface": f"{DEV}/Mobile/midiboard/tools/shots/source/1.png",   # Safa's stage layout — keep (2026-11-29)
     "mb_icon":    f"{DEV}/Mobile/midiboard/site/img/appicon.svg",
-    "cl_ipad":    f"{ROOT}/img/crossleaf.jpg",      # iPad landscape, EN (2026-11-29)
-    "cl_ipad_tr": f"{ROOT}/img/crossleaf-tr.jpg",   # the same frame in Turkish
+    "cl_ipad":    f"{ROOT}/img/crossleaf.jpg",
+    "cl_iphone":  f"{DEV}/Mobile/crossleaf/site/img/iphone.png",
     "cl_icon":    f"{DEV}/Mobile/crossleaf/site/img/appicon.png",
     "ks_month":   f"{DEV}/Mobile/kirisalim/store/shots/raw/iphone-en-ay.png",
     "ks_chat":    f"{DEV}/Mobile/kirisalim/store/shots/raw/iphone-en-1.png",
@@ -109,8 +109,8 @@ body { width:__W__px; height:__H__px; overflow:hidden; position:relative;
   box-shadow:0 30px 70px rgba(0,0,0,.6), 0 0 0 1.5px rgba(255,255,255,.08), inset 0 1px 2px rgba(255,255,255,.16); }
 .screen { overflow:hidden; line-height:0; background:#000; }
 .screen img { display:block; width:100%; height:auto; }
-.phone-l { padding:9px; border-radius:46px; } .phone-l .screen { border-radius:38px; }
-.phone-p { padding:8px; border-radius:42px; } .phone-p .screen { border-radius:35px; }
+.phone-l { padding:9px; border-radius:46px; } .phone-l .screen { border-radius:var(--sr,38px); }
+.phone-p { padding:8px; border-radius:42px; } .phone-p .screen { border-radius:var(--sr,35px); }
 .ipad    { padding:12px; border-radius:30px; } .ipad .screen { border-radius:19px; }
 
 .badge { position:absolute; display:flex; align-items:center; gap:10px; padding:8px 14px 8px 8px;
@@ -146,6 +146,13 @@ def render(name, w, h, body, scale=2, fmt="jpg"):
     print(" ", os.path.relpath(final, ROOT))
 
 
+def phone(w, short=None):
+    """iPhone 17 proportions (71.5 × 149.6 mm): bezel ≈ 3.5 % and corner radius ≈ 15 % of the short side.
+    The .phone-p/.phone-l classes round a ~190 px phone; anything smaller or larger reads as a pebble."""
+    s = short or w
+    return f"padding:{s*0.035:.1f}px;border-radius:{s*0.15:.1f}px;--sr:{s*0.12:.1f}px"
+
+
 def badge(icon, label, pos):
     return f'<div class="badge" style="{pos}"><img src="{uri(icon)}">{label}</div>'
 
@@ -159,13 +166,10 @@ render("splash-midiboard", W, H, f"""<body class="mb">{mb_ground()}
 {badge('mb_icon', 'Midiboard', 'left:22px;top:22px')}</body>""")
 
 render("splash-crossleaf", W, H, f"""<body class="cl">{cl_ground()}
-<div class="stage"><div class="body ipad" style="width:470px">
-  <div class="screen"><img src="{uri('cl_ipad')}"></div></div></div>
-{badge('cl_icon', 'Crossleaf', 'left:22px;top:22px')}</body>""")
-
-render("splash-crossleaf-tr", W, H, f"""<body class="cl">{cl_ground()}
-<div class="stage"><div class="body ipad" style="width:470px">
-  <div class="screen"><img src="{uri('cl_ipad_tr')}"></div></div></div>
+<div class="body ipad" style="position:absolute;width:420px;left:40px;top:96px">
+  <div class="screen"><img src="{uri('cl_ipad')}"></div></div>
+<div class="body phone-p" style="position:absolute;width:150px;right:34px;top:150px;transform:rotate(4deg);z-index:2;{phone(150)}">
+  <div class="screen"><img src="{uri('cl_iphone')}"></div></div>
 {badge('cl_icon', 'Crossleaf', 'left:22px;top:22px')}</body>""")
 
 # /tr/ page: Turkish screens, Turkish name.
@@ -231,14 +235,14 @@ def family(w, h, ground="brand"):
 def _family(w, h, grounds):
     k = h / 540
     devices = f"""
-<div class="body ipad" style="position:absolute;width:{430*k:.0f}px;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2">
+<div class="body ipad" style="position:absolute;width:{510*k:.0f}px;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2">
   <div class="screen"><img src="{uri('cl_ipad')}"></div></div>
-<div class="body phone-l" style="position:absolute;width:{440*k:.0f}px;left:{w*0.03:.0f}px;top:{h*0.52:.0f}px;transform:rotate(-5deg);z-index:3">
+<div class="body phone-l" style="position:absolute;width:{340*k:.0f}px;left:{w*0.04:.0f}px;top:{h*0.56:.0f}px;transform:rotate(-5deg);z-index:3;{phone(340*k, 340*k*1206/2622)}">
   <div class="screen"><img src="{uri('mb_surface')}"></div></div>
-<div class="body phone-p" style="position:absolute;width:{170*k:.0f}px;right:{w*0.06:.0f}px;top:{h*0.17:.0f}px;transform:rotate(5deg);z-index:3">
+<div class="body phone-p" style="position:absolute;width:{172*k:.0f}px;right:{w*0.11:.0f}px;top:{h*0.19:.0f}px;transform:rotate(5deg);z-index:3;{phone(172*k)}">
   <div class="screen"><img src="{uri('ks_month')}"></div></div>"""
     icons = "".join(f'<img src="{uri(i)}">' for i in ("deskestra", "kickkick", "hoophoop"))
-    toys = (f'<div class="badge" style="left:{w*0.03:.0f}px;top:{h*0.08:.0f}px;gap:8px;padding:8px 14px 8px 8px">'
+    toys = (f'<div class="badge" style="left:{w*0.03:.0f}px;top:{h*0.05:.0f}px;gap:8px;padding:8px 14px 8px 8px">'
             f'{icons}<span style="margin-left:4px">Desk toys for Mac</span></div>')
     return f"<body style='background:#0f0f10'>{grounds}{devices}{toys}</body>"
 
