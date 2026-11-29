@@ -20,9 +20,10 @@ OUT = os.path.join(ROOT, "img")
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 SRC = {
-    "mb_surface": f"{DEV}/Mobile/midiboard/tools/shots/source/1.png",
+    "mb_surface": f"{ROOT}/img/midiboard.jpg",   # simulator, -shot starter layout (2026-11-29)
     "mb_icon":    f"{DEV}/Mobile/midiboard/site/img/appicon.svg",
-    "cl_ipad":    f"{ROOT}/img/crossleaf.jpg",
+    "cl_ipad":    f"{ROOT}/img/crossleaf.jpg",      # iPad landscape, EN (2026-11-29)
+    "cl_ipad_tr": f"{ROOT}/img/crossleaf-tr.jpg",   # the same frame in Turkish
     "cl_icon":    f"{DEV}/Mobile/crossleaf/site/img/appicon.png",
     "ks_month":   f"{DEV}/Mobile/kirisalim/store/shots/raw/iphone-en-ay.png",
     "ks_chat":    f"{DEV}/Mobile/kirisalim/store/shots/raw/iphone-en-1.png",
@@ -160,6 +161,11 @@ render("splash-midiboard", W, H, f"""<body class="mb">{mb_ground()}
 render("splash-crossleaf", W, H, f"""<body class="cl">{cl_ground()}
 <div class="stage"><div class="body ipad" style="width:470px">
   <div class="screen"><img src="{uri('cl_ipad')}"></div></div></div>
+{badge('cl_icon', 'Crossleaf', 'left:22px;top:22px')}</body>""")
+
+render("splash-crossleaf-tr", W, H, f"""<body class="cl">{cl_ground()}
+<div class="stage"><div class="body ipad" style="width:470px">
+  <div class="screen"><img src="{uri('cl_ipad_tr')}"></div></div></div>
 {badge('cl_icon', 'Crossleaf', 'left:22px;top:22px')}</body>""")
 
 # /tr/ page: Turkish screens, Turkish name.
