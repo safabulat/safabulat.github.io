@@ -22,9 +22,9 @@ def img(src): return f'<img src="{src}" alt="">'
 SITES = {
  'hub': dict(dir='Web Development/safabulat.github.io', host='bulatapps.com', name='Safa&nbsp;Bulat', root='en',
      mark=img('/favicon.svg'), hub=False,
-     nav={'en': [('#midiboard','Midiboard'),('#crossleaf','Crossleaf'),('#kirisalim','HouseSplit'),('#desk','Desk toys'),
+     nav={'en': [('#midiboard','Midiboard'),('#kirisalim','HouseSplit'),('#crossleaf','Crossleaf'),('#desk','Desk toys'),
                  ('#open-source','Open source'),('#how','How I build'),('#contact','Contact')],
-          'tr': [('#midiboard','Midiboard'),('#crossleaf','Crossleaf'),('#kirisalim','Kırışalım'),('#desk','Masaüstü oyuncakları'),
+          'tr': [('#midiboard','Midiboard'),('#kirisalim','Kırışalım'),('#crossleaf','Crossleaf'),('#desk','Masaüstü oyuncakları'),
                  ('#open-source','Açık kaynak'),('#how','Nasıl çalışıyorum'),('#contact','İletişim')]}),
  'midiboard': dict(dir='Mobile/midiboard/site', host='midiboard.bulatapps.com', name='Midiboard', root='en',
      mark='<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="8" width="38" height="38" rx="10" fill="#e14cc4"/><rect x="54" y="8" width="38" height="38" rx="10" fill="#f0a02c"/><rect x="8" y="54" width="38" height="38" rx="10" fill="#33bff0"/><rect x="54" y="54" width="38" height="38" rx="10" fill="#2fdd9b"/></svg>',
